@@ -1,0 +1,17 @@
+__pycache__/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.vscode/
+.idea/
+
+# large or private files
+data/
+*.bsp
+*.csv
+*.xlsx

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>gannlab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236b4a63' stroke-width='3'/%3E%3Cpath d='M16 16L25 9' stroke='%236b4a63' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>gannlab</h1>
+  <nav aria-label="Sections">
+    <button data-view="times" aria-current="page">Times</button>
+    <button data-view="square">Square of Nine</button>
+    <button data-view="study">Study</button>
+  </nav>
+</header>
+<p id="error" role="alert"></p>
+
+<main id="times">
+  <form id="find">
+    <label class="wide">Tool <select id="tool"></select></label>
+    <label>From <input type="date" id="from" required></label>
+    <label>To <input type="date" id="to" required></label>
+    <label>Place and clock <select id="place"></select></label>
+    <label class="wide">Birth chart <select id="chart"></select></label>
+    <span id="own" class="pair" hidden>
+      <label>Born <input type="datetime-local" id="born"></label>
+      <label>Where <select id="bornAt"></select></label>
+    </span>
+    <button class="main">Find times</button>
+  </form>
+  <div class="split">
+    <section aria-label="Events">
+      <div class="head"><h2 id="count">Choose a tool</h2><a id="csv" class="link" hidden>Download CSV</a></div>
+      <svg id="strip" aria-hidden="true"></svg>
+      <div class="scroll"><table id="events"><thead></thead><tbody></tbody></table></div>
+    </section>
+    <section class="sky" aria-label="Sky">
+      <p id="when"></p>
+      <svg id="wheel" viewBox="0 0 660 660" role="img" aria-label="Astrology chart"></svg>
+      <p class="quiet key"><b class="hard">Red</b> 90° and 180°, <b class="soft">blue</b> 60° and 120°, <b class="other">green</b> 45° and 135°. Placidus houses.</p>
+      <div id="positions"></div>
+    </section>
+  </div>
+</main>
+
+<main id="square" hidden>
+  <form id="levels">
+    <label>Price <input id="price" inputmode="decimal" value="4500" required></label>
+    <label class="wide">Market <select id="scale"></select></label>
+    <button class="main">Show levels</button>
+  </form>
+  <div class="split">
+    <section aria-label="Levels"><div class="wide-table"><table id="ladder"><thead><tr><th>Turn</th><th>Up</th><th>Distance</th><th>Down</th><th>Distance</th></tr></thead><tbody></tbody></table></div>
+      <p class="quiet">One full turn adds 2 to the square root of the price, so the levels spread out as the price grows.</p></section>
+    <section class="sky" aria-label="Square of Nine"><svg id="spiral" viewBox="0 0 460 460" role="img" aria-label="Price levels around the square"></svg></section>
+  </div>
+</main>
+
+<main id="study" hidden>
+  <form id="test">
+    <label class="wide">Price file <input type="file" id="file" accept=".csv,.txt" required></label>
+    <label>Clock in the file <input id="zone" value="UTC" list="zones"></label>
+    <datalist id="zones"><option>UTC<option>Europe/Athens<option>America/New_York<option>Europe/London<option>Asia/Colombo</datalist>
+    <button class="main">Run the study</button>
+  </form>
+  <fieldset id="picks"><legend>Tools to test</legend></fieldset>
+  <section aria-label="Results" id="results"><p class="quiet">Use candles of 30 minutes or less, with at least two months of prices. The study compares the real times with the same list moved to 400 random days. If the real times are not clearly better, the tool is not telling you anything.</p></section>
+</main>
+<script src="chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
